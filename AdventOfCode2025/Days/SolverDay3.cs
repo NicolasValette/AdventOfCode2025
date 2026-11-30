@@ -1,4 +1,5 @@
-﻿using AdventOfCode2025.Utilities;
+﻿using Toolbox.AdventOfCode;
+using Toolbox.Utilities;
 using System.Text;
 
 namespace AdventOfCode2025.Days

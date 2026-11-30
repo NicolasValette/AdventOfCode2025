@@ -1,4 +1,5 @@
-﻿using AdventOfCode2025.Utilities;
+﻿using Toolbox.AdventOfCode;
+using Toolbox.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
@@ -9,7 +10,9 @@ namespace AdventOfCode2025.Days
     internal class SolverDay9 : Solver
     {
         private List<Vector2> _coords;
+        private List<Vector2> _compressCoords;
         private Dictionary<(Vector2, Vector2), long> _areas;
+        private Dictionary<Vector2, Vector2> _UncompressAndCompressCoord;
 
         private char[][] _floor;
 
@@ -17,11 +20,17 @@ namespace AdventOfCode2025.Days
         private long _jMin =0;
         private long _iMax = 0;
         private long _jMax = 0;
+
+       
+        private long _iCompMax = 0;
+        private long _jCompMax = 0;
+
         public SolverDay9(string inputFile = "TestInput.txt", bool verbose = true)
         {
             _coords = new List<Vector2>();
             _areas = new Dictionary<(Vector2, Vector2), long>();
-
+            _UncompressAndCompressCoord = [];
+            _compressCoords = [];
             _verbose = verbose;
             _floor = new char[1][];
             ReadInputFile(inputFile);
@@ -37,8 +46,36 @@ namespace AdventOfCode2025.Days
             }
 
             fileReader.Close();
+            CompressCoord();
         }
+        private void CompressCoord()
+        {
+            var coordOrderX = _coords.OrderBy(x => x.X).ToList();
+            int ind = 0;
+            for (int i = 0;i<coordOrderX.Count;i++)
+            {
+                Vector2 vect = new Vector2(ind, coordOrderX[i].Y);
+                _UncompressAndCompressCoord.Add(coordOrderX[i], vect);
+                if (ind > _iCompMax)
+                    _iCompMax = ind;
+                ind = ind + i % 2;
+            }
+            var coordOrderY = _coords.OrderBy(x => x.Y).ToList();
+            ind = 0;
+            for (int i = 0; i < coordOrderY.Count; i++)
+            {
+                var vect = _UncompressAndCompressCoord[coordOrderY[i]];
+                vect.Y = ind;
+                _UncompressAndCompressCoord[coordOrderY[i]] = vect;
+                _UncompressAndCompressCoord[vect] = coordOrderY[i];
+                _compressCoords.Add(vect);
+                if (ind > _jCompMax)
+                    _jCompMax = ind;
 
+                ind = ind + i % 2;
+            }
+            Console.WriteLine(",,,,,");
+        }
         private void GetAreasAndPrepareFloor()
         {
             _iMin = (long)_coords[0].X;
@@ -68,6 +105,20 @@ namespace AdventOfCode2025.Days
 
         private void PrintGrid()
         {
+            _floor = new char[_iCompMax+1][];
+            for (int i = 0; i < _floor.Length;i++)
+            {
+                _floor[i] = new char[_jCompMax + 1];
+                for (int j = 0; j < _floor[i].Length; j++)
+                {
+                    _floor[i][j] = '.';
+                }
+            }
+            foreach(var point in _compressCoords)
+            {
+                _floor[(int)point.X][(int)point.Y] = '#';
+            }
+
             StringBuilder stringBuilder = new StringBuilder();
             for (int i = 0; i < _floor.Length; i++)
             {
@@ -89,7 +140,8 @@ namespace AdventOfCode2025.Days
 
         public override long GetSolution2Star()
         {
-            
+            PrintGrid();
+            return -1;
             List<long> candidateList = [];
 
             for(int i = 2; i + 2 < _coords.Count;i++)

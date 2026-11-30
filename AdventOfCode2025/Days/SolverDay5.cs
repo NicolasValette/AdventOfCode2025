@@ -1,4 +1,5 @@
-﻿using AdventOfCode2025.Utilities;
+﻿using Toolbox.AdventOfCode;
+using Toolbox.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Text;

@@ -1,5 +1,6 @@
 ﻿using AdventOfCode2025.Days.Day6;
-using AdventOfCode2025.Utilities;
+using Toolbox.Utilities;
+using Toolbox.AdventOfCode;
 using System;
 using System.Collections.Generic;
 using System.Text;
