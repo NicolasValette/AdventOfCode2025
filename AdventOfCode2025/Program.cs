@@ -1,5 +1,5 @@
 ﻿using AdventOfCode2025.Days;
-using AdventOfCode2025.Utilities;
+using Toolbox.AdventOfCode;
 using System.Diagnostics;
 
 namespace AdventOfCode2025
